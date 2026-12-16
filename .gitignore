@@ -22,3 +22,9 @@ __pycache__
 
 checkpoints.sqlite-wal
 checkpoints.sqlite-shm
+# local-only scripts
+/process_data.py
+/filter_data.py
+/queries.txt
+/test_arxiv.py
+/test_fallback.py
