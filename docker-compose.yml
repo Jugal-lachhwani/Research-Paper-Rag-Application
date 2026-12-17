@@ -1,8 +1,8 @@
 services:
   api:
     build: .
-    ports:
-      - "80:8002"
+    expose:
+      - "8002"
     env_file: .env
     environment:
       QDRANT_HOST: qdrant
@@ -11,6 +11,19 @@ services:
     volumes:
       - app_data:/data
     depends_on: [qdrant, redis]
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api]
     restart: unless-stopped
   qdrant:
     image: qdrant/qdrant
@@ -25,6 +38,8 @@ services:
       - redis_data:/data
     restart: unless-stopped
 volumes:
+  caddy_data:
+  caddy_config:
   app_data:
   qdrant_storage:
   redis_data:

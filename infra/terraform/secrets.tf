@@ -1,5 +1,5 @@
 locals {
-  all_secrets = merge(var.app_secrets, { OPENAI_LLM_MODEL = var.openai_llm_model })
+  all_secrets = merge(var.app_secrets, { OPENAI_LLM_MODEL = var.openai_llm_model, DOMAIN = var.domain })
 }
 
 resource "aws_ssm_parameter" "env" {

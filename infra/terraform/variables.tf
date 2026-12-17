@@ -51,3 +51,9 @@ variable "openai_llm_model" {
   type    = string
   default = "gpt-5.6-luna"
 }
+
+variable "domain" {
+  description = "Public hostname that points at the Elastic IP; Caddy gets a Let's Encrypt certificate for it."
+  type        = string
+  default     = "research-rag.duckdns.org"
+}
