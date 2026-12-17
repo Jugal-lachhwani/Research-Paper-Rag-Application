@@ -2,6 +2,13 @@
 set -euxo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
+# 2 GB swap so the first docker build doesn't run out of memory
+fallocate -l 2G /swapfile
+chmod 600 /swapfile
+mkswap /swapfile
+swapon /swapfile
+echo '/swapfile none swap sw 0 0' >> /etc/fstab
+
 apt-get update
 apt-get install -y docker.io docker-compose-v2 git
 snap install aws-cli --classic
