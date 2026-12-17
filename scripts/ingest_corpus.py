@@ -45,7 +45,7 @@ for f in files:
             })
 print(f"{len(files)} papers -> {len(chunks)} chunks")
 
-client = QdrantClient(host=qdrant.HOST, port=qdrant.PORT)
+client = QdrantClient(host=qdrant.HOST, port=qdrant.PORT, timeout=300)
 name = qdrant.TEXT_COLLECTION_NAME
 if client.collection_exists(name):
     client.delete_collection(name)

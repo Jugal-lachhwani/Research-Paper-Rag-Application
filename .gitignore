@@ -37,3 +37,4 @@ checkpoints.sqlite-shm
 *.tfvars
 !terraform.tfvars.example
 crash.log
+tfplan

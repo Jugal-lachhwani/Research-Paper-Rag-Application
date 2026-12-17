@@ -11,7 +11,7 @@ variable "project_name" {
 variable "instance_type" {
   description = "No local models are loaded, so a small instance is enough (Qdrant + Redis + API)."
   type        = string
-  default     = "t3.medium"
+  default     = "c7i-flex.large"
 }
 
 variable "root_volume_gb" {
