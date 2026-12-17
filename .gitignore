@@ -29,8 +29,6 @@ checkpoints.sqlite-shm
 /test_arxiv.py
 /test_fallback.py
 
-.claude/
-Claude.md
 
 
 # terraform
