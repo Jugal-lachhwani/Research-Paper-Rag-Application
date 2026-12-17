@@ -140,11 +140,10 @@ Papers:
     bm25_embeddings = list(bm25_model.embed(text_chunks))
     
     # 6. Get Top 3 most relevant chunks
-    query_prompt = f"Represent this sentence for searching relevant passages: {topic}"
-    query_emb = dense_model.encode([query_prompt])
+    query_emb = dense_model.encode([topic])
     similarities = dense_model.similarity(query_emb, dense_embeddings)
     
-    top_indices = similarities[0].argsort(descending=True)[:3].tolist()
+    top_indices = similarities[0].argsort()[::-1][:3].tolist()
     
     relevant_docs = []
     for rank, idx in enumerate(top_indices, 1):

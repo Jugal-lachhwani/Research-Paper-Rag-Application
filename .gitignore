@@ -28,3 +28,14 @@ checkpoints.sqlite-shm
 /queries.txt
 /test_arxiv.py
 /test_fallback.py
+
+.claude/
+Claude.md
+
+
+# terraform
+*.tfstate*
+.terraform/
+*.tfvars
+!terraform.tfvars.example
+crash.log

@@ -1,0 +1,10 @@
+.git
+.env
+.claude
+**/__pycache__
+**/*.sqlite*
+Experiment_notebooks
+data
+research_paper_finder
+*.json
+*.pdf

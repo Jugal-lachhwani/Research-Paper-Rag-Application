@@ -1,3 +1,4 @@
+import os
 import redis
 import numpy as np
 import uuid
@@ -13,7 +14,7 @@ CACHE_INDEX_NAME = "semantic_cache_idx"
 CACHE_PREFIX = "cache:"
 SIMILARITY_THRESHOLD = 0.90 # Score of 0.90 similarity
 
-r = redis.Redis(host='localhost', port=6379)
+r = redis.Redis(host=os.getenv('REDIS_HOST', 'localhost'), port=int(os.getenv('REDIS_PORT', '6379')))
 
 def init_redis_index(vector_dim: int = 1024):
     try:

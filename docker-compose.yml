@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    ports:
+      - "80:8002"
+    env_file: .env
+    environment:
+      QDRANT_HOST: qdrant
+      REDIS_HOST: redis
+      CHECKPOINT_DB_PATH: /data/checkpoints.sqlite
+    volumes:
+      - app_data:/data
+    depends_on: [qdrant, redis]
+    restart: unless-stopped
+  qdrant:
+    image: qdrant/qdrant
+    ports:
+      - "127.0.0.1:6333:6333"  # loopback only; reach it via SSH tunnel for ingestion
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    restart: unless-stopped
+  redis:
+    image: redis/redis-stack-server:latest
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+volumes:
+  app_data:
+  qdrant_storage:
+  redis_data:

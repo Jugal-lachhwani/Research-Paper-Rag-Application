@@ -212,3 +212,12 @@ def _latest_assistant_message(messages: List[Dict[str, Any]]) -> str:
             return str(message.get("content", ""))
 
     return ""
+
+
+# Serve the static frontend from the same origin (registered last so API routes win).
+from pathlib import Path as _Path
+from fastapi.staticfiles import StaticFiles
+
+_frontend_dir = _Path(__file__).resolve().parents[2] / "frontend"
+if _frontend_dir.exists():
+    app.mount("/", StaticFiles(directory=_frontend_dir, html=True), name="frontend")

@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euxo pipefail
+export DEBIAN_FRONTEND=noninteractive
+
+apt-get update
+apt-get install -y docker.io docker-compose-v2 git
+snap install aws-cli --classic
+systemctl enable --now docker
+
+git clone --branch ${repo_branch} --depth 1 ${repo_url} /opt/app
+cd /opt/app
+
+# Build .env from SSM SecureStrings
+aws ssm get-parameters-by-path --region ${region} --path /${project_name}/env \
+  --with-decryption --query 'Parameters[].[Name,Value]' --output text \
+  | awk -F'\t' '{n=$1; sub(".*/","",n); print n"="$2}' > .env
+chmod 600 .env
+
+docker compose up -d --build

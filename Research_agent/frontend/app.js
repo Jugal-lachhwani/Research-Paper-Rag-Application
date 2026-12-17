@@ -1,4 +1,6 @@
-const API_BASE_URL = 'http://localhost:8002'; // Make sure this matches your FastAPI server port
+const API_BASE_URL = ['localhost', '127.0.0.1', ''].includes(window.location.hostname) && window.location.port !== '8002'
+    ? 'http://localhost:8002' // local dev: frontend opened separately from the FastAPI server
+    : window.location.origin; // deployed: frontend is served by FastAPI
 
 // DOM Elements
 const chatInput = document.getElementById('chat-input');
